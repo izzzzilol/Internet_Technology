@@ -1,0 +1,76 @@
+
+name: FastAPI CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  style:
+    name: Проверка стиля (Black)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FastAPI_Practice
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Проверка форматирования
+        run: python -m black --check app tests
+
+  analysis:
+    name: Статический анализ (Ruff)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FastAPI_Practice
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Проверка кода
+        run: python -m ruff check --ignore B008 app tests
+
+  tests:
+    name: Запуск тестов (Pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FastAPI_Practice
+    env:
+      DATABASE_URL: postgresql+psycopg2://taskflow:taskflow@localhost:5432/taskflow
+      LOG_LEVEL: INFO
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Запуск тестов
+        run: python -m pytest -v

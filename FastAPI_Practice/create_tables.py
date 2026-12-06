@@ -1,0 +1,8 @@
+﻿from app.database import Base, engine
+from app import models
+
+Base.metadata.create_all(bind=engine)
+
+print("Таблицы успешно созданы:")
+for table_name in Base.metadata.tables:
+    print("-", table_name)

@@ -1,8 +1,6 @@
-
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-
 
 # Допустимые статусы задачи
 TaskStatus = Literal["open", "in_progress", "done"]

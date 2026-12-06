@@ -27,7 +27,8 @@ jobs:
           python -m pip install --upgrade pip
 
           if [ -f FastAPI_Practice/requirements.txt ]; then
-            python -m pip install -r FastAPI_Practice/requirements.txt -r FastAPI_Practice/requirements-dev.txt
+            python -m pip install -r FastAPI_Practice/requirements.txt
+            python -m pip install black ruff pytest httpx
             cd FastAPI_Practice
             python -m black --check app tests
             cd ..
@@ -72,7 +73,8 @@ jobs:
           python -m pip install --upgrade pip
 
           if [ -f FastAPI_Practice/requirements.txt ]; then
-            python -m pip install -r FastAPI_Practice/requirements.txt -r FastAPI_Practice/requirements-dev.txt
+            python -m pip install -r FastAPI_Practice/requirements.txt
+	    python -m pip install black ruff pytest httpx
             cd FastAPI_Practice
             python -m ruff check --ignore B008 app tests
             cd ..
@@ -117,7 +119,8 @@ jobs:
         if: hashFiles('FastAPI_Practice/requirements.txt') != ''
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r FastAPI_Practice/requirements.txt -r FastAPI_Practice/requirements-dev.txt
+          python -m pip install -r FastAPI_Practice/requirements.txt
+          python -m pip install black ruff pytest httpx
           cd FastAPI_Practice
           python -m pytest -v
 
